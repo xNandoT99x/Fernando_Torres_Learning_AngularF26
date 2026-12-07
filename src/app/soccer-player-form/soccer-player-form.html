@@ -2,62 +2,61 @@
 
 <form [formGroup]="playerForm" (ngSubmit)="onSubmit()">
 
-  <div>
-    <label for="name">Name:</label>
-    <input #nameInput id="name" type="text" formControlName="name">
-
-    @if (playerForm.controls.name.touched) {
+  <div><mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput #nameInput id="name" type="text" formControlName="name">
+    <mat-hint> Minimum 2 characters.</mat-hint>
       @if (playerForm.controls.name.hasError('required')) {
-        <p>Name is required.</p>
+        <mat-error>Name is required.</mat-error>
+      } @else if (playerForm.controls.name.hasError('minlength')) {
+        <mat-error>Name must be at least 2 characters.</mat-error>
+      } @else if (playerForm.controls.name.hasError('whitespace')) {
+        <mat-error>Name cannot contain only spaces.</mat-error>
       }
-      @if (playerForm.controls.name.hasError('minlength')) {
-        <p>Name must be at least 2 characters.</p>
+  </mat-form-field>
+
+  </div>
+
+  <div>
+    <mat-form-field appearance="outline">
+    <mat-label>Age</mat-label>
+    <input matInput id="age" type="number" formControlName="age">
+      @if (playerForm.controls.age.hasError('required')) {
+        <mat-error>Age is required.</mat-error>
       }
-      @if (playerForm.controls.name.touched &&
-      playerForm.controls.name.hasError('whitespace')) {
-        <p>Name cannot contain only spaces.</p>
-      }
-    }
+    </mat-form-field>
   </div>
 
   <div>
-    <label for="age">Age:</label>
-    <input id="age" type="number" formControlName="age">
-
-    @if (playerForm.controls.age.touched &&
-    playerForm.controls.age.hasError('required')) {
-      <p>Age is required.</p>
+    <mat-form-field appearance="outline">
+    <mat-label>Nationality</mat-label>
+    <input matInput id="nationality" type="text" formControlName="nationality">
+      @if (playerForm.controls.age.hasError('required')) {
+        <mat-error> Nationality is required.</mat-error>
     }
+    </mat-form-field>
   </div>
 
   <div>
-    <label for="nationality">Nationality:</label>
-    <input id="nationality" type="text" formControlName="nationality">
-
-    @if (playerForm.controls.nationality.touched &&
-    playerForm.controls.nationality.hasError('required')) {
-      <p>Nationality is required.</p>
+    <mat-form-field appearance="outline">
+    <mat-label>Club</mat-label>
+    <input matInput id="club" type="text" formControlName="club">
+    @if (playerForm.controls.club.hasError('required')) {
+      <mat-error>Club is required.</mat-error>
     }
+    </mat-form-field>
   </div>
 
   <div>
-    <label for="club">Club:</label>
-    <input id="club" type="text" formControlName="club">
-
-    @if (playerForm.controls.club.touched &&
-    playerForm.controls.club.hasError('required')) {
-      <p>Club is required.</p>
-    }
-  </div>
-
-  <div>
-    <label for="position">Position:</label>
-    <select id="position" formControlName="position">
-      <option value="Forward">Forward</option>
-      <option value="Midfielder">Midfielder</option>
-      <option value="Defender">Defender</option>
-      <option value="Goalkeeper">Goalkeeper</option>
-    </select>
+    <mat-form-field appearance="outline">
+    <mat-label>Position</mat-label>
+    <mat-select id="position" formControlName="position">
+      <mat-option value="Forward">Forward</mat-option>
+      <mat-option value="Midfielder">Midfielder</mat-option>
+      <mat-option value="Defender">Defender</mat-option>
+      <mat-option value="Goalkeeper">Goalkeeper</mat-option>
+    </mat-select>
+    </mat-form-field>
   </div>
 
   @if (playerForm.hasError('goalkeeperAge') &&
@@ -70,7 +69,10 @@
 
     @for (nickname of nicknames.controls; track nickname; let i = $index) {
       <div>
-        <input type="text" [formControlName]="i" placeholder="Nickname">
+        <mat-form-field appearance="outline">
+          <mat-label>Nickname</mat-label>
+          <input matInput type = "text" [formControlName]="i">
+        </mat-form-field>
         <button type="button" (click)="removeNickname(i)">
           Remove
         </button>
@@ -80,12 +82,14 @@
       Add Nickname
     </button>
   </div>
-  <button type="submit" [disabled]="playerForm.invalid">
+  <button matButton= "filled" type="submit" [disabled]="playerForm.invalid">
     {{ id() ? 'Update Player' : 'Add Player' }}
   </button>
 
   <p>
-    <a routerLink="/soccer-players">Back to Players</a>
+    <a matButton="outlined" routerLink="/soccer-players">
+      Back to Players
+    </a>
   </p>
 
 </form>

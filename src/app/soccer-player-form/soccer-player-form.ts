@@ -6,8 +6,14 @@ import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { noWhitespaceValidator } from '../validators/no-whitespace.validator';
 import { goalkeeperAgeValidator } from '../validators/goalkeeper-age.validator';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import {MatButtonModule} from '@angular/material/button';
+
+
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   selector: 'app-soccer-player-form',
   styleUrl: './soccer-player-form.css',
   templateUrl: './soccer-player-form.html',
@@ -19,15 +25,17 @@ export class SoccerPlayerForm {
   private router = inject(Router);
   nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
 
-
-  playerForm = this.fb.group({
-    name: ['', [Validators.required, Validators.minLength(2), noWhitespaceValidator]],
-    age: [18, Validators.required],
-    nationality: ['', Validators.required],
-    club: ['', Validators.required],
-    position: ['Forward'],
-    nicknames:this.fb.nonNullable.array<string>([])
-  }, {validators: goalkeeperAgeValidator });
+  playerForm = this.fb.group(
+    {
+      name: ['', [Validators.required, Validators.minLength(2), noWhitespaceValidator]],
+      age: [18, Validators.required],
+      nationality: ['', Validators.required],
+      club: ['', Validators.required],
+      position: ['Forward'],
+      nicknames: this.fb.nonNullable.array<string>([]),
+    },
+    { validators: goalkeeperAgeValidator },
+  );
   get nicknames(): FormArray {
     return this.playerForm.controls.nicknames;
   }
@@ -46,9 +54,8 @@ export class SoccerPlayerForm {
         if (player) {
           this.playerForm.patchValue(player);
           this.nicknames.clear();
-          player.nicknames?.forEach(nickname => {
+          player.nicknames?.forEach((nickname) => {
             this.nicknames.push(this.fb.nonNullable.control(nickname));
-
           });
         }
       }
@@ -66,14 +73,14 @@ export class SoccerPlayerForm {
     const id = this.id();
     const player: Player = {
       id: id
-      ? Number(id)
-        : Math.min(0, ...this.playerService.playersList().map(player => player.id)) - 1,
+        ? Number(id)
+        : Math.min(0, ...this.playerService.playersList().map((player) => player.id)) - 1,
       name: value.name!,
       age: value.age!,
       nationality: value.nationality!,
       club: value.club!,
       position: value.position as Player['position'],
-      nicknames: value.nicknames
+      nicknames: value.nicknames,
     };
     if (id) {
       this.playerService.updatePlayer(player);
