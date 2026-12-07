@@ -5,7 +5,7 @@ import { Directive,input, signal} from '@angular/core';
   host: {
     '(mouseenter)': 'active.set(true)',
     '(mouseleave)': 'active.set(false)',
-    '[style.backgroundColor]': "active() ? (color() || '#F4F1EA') : ''",
+    '[style.backgroundColor]': "active() ? (color() || '#C5C9ED') : ''",
   },
 })
 export class Highlight {
