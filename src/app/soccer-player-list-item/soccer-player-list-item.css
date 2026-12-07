@@ -1,5 +1,5 @@
 :host {
-  border: 2px solid;
+  border: 2px solid var(--mat-sys-primary);
 }
 :host {
   display: block;

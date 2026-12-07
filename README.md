@@ -133,3 +133,10 @@ The application stores saved soccer player IDs and the selected position filter 
 Filtering players by position also reduces the amount of content displayed, making the page shorter and easier to navigate.
 
 Sensitive information such as passwords should never be stored in localStorage.
+
+## Angular Material
+
+- Primary color: #004D98
+- Secondary color: #A50044
+
+These colors represent FC Barcelona and match the soccer theme of the application.
