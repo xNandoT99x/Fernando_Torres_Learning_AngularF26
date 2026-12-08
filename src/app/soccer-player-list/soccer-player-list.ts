@@ -7,9 +7,11 @@ import {SlicePipe } from '@angular/common';
 import { Highlight } from '../directives/highlight';
 import { Saved } from '../services/saved';
 import { RouterLink } from '@angular/router';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
+
 
 @Component({
-  imports: [SoccerPlayerListItem, SlicePipe, Highlight, RouterLink],
+  imports: [SoccerPlayerListItem, SlicePipe, Highlight, RouterLink, MatProgressBarModule],
   selector: 'app-soccer-player-list',
   styleUrl: './soccer-player-list.css',
   templateUrl: './soccer-player-list.html',

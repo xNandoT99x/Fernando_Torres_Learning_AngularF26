@@ -1,11 +1,14 @@
-<div>
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      <a [routerLink]="['/soccer-players', player().id]">
+        {{player().name | shortName: true }}
+      </a>
+    </mat-card-title>
+  </mat-card-header>
 
-<h2>
-  <a [routerLink]= "['/soccer-players', player().id]">
-  {{player().name | shortName: true }}
 
-</a>
-</h2>
+  <mat-card-content>
   <p> Position: {{player().position | positionLabel | uppercase }}</p>
 
   <p> Player ID: {{ player().id | number:'1.0-0' }}</p>
@@ -14,16 +17,23 @@
 } @else {
   <p>Preferred Foot: Not specified</p>
 }
-  <p>
-    <a [routerLink]="['/soccer-players/edit', player().id]"
+  </mat-card-content>
+
+    <mat-card-actions>
+      <a matButton="outlined"
+         [routerLink]="['/soccer-players/edit', player().id]"
     (click)="$event.stopPropagation()">
+        <mat-icon>edit</mat-icon>
       Edit Player
-    </a>
-    <button type="button"
+      </a>
+      <button matButton="filled"
+     type="button"
             appConfirm="Are you sure you want to delete this player?"
       (confirmed)="toggle()">
+        <mat-icon>delete</mat-icon>
       Delete Player
-    </button>
-  </p>
-</div>
+      </button>
+    </mat-card-actions>
+</mat-card>
+
 

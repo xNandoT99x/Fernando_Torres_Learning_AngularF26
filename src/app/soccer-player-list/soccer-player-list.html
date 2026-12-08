@@ -6,7 +6,9 @@
 }
 
 @if (playerService.loading()) {
-  <p>Loading players...</p>
+  <mat-progress-bar mode="indeterminate"
+                    aria-label="Loading soccer players">
+  </mat-progress-bar>
 }
 
 <label for="position">Filter by position:</label>

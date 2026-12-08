@@ -140,3 +140,12 @@ Sensitive information such as passwords should never be stored in localStorage.
 - Secondary color: #A50044
 
 These colors represent FC Barcelona and match the soccer theme of the application.
+
+### Material Components
+
+| Component | Page or Component |
+|---|---|
+| Card | Soccer Player List Item |
+| Button | Soccer Player Form and List Item |
+| Icon | Soccer Player List Item |
+| Progress Bar | Soccer Player List |
