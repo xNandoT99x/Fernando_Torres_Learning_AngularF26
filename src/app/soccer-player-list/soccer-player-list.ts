@@ -1,4 +1,4 @@
-import { Component, computed } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { inject } from '@angular/core';
 import { SoccerPlayer } from '../services/soccer-player';
 import{ ContentEvent} from '../../shared/models/soccer-player';
@@ -8,10 +8,11 @@ import { Highlight } from '../directives/highlight';
 import { Saved } from '../services/saved';
 import { RouterLink } from '@angular/router';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 
 @Component({
-  imports: [SoccerPlayerListItem, SlicePipe, Highlight, RouterLink, MatProgressBarModule],
+  imports: [SoccerPlayerListItem, SlicePipe, Highlight, RouterLink, MatProgressBarModule, MatPaginatorModule],
   selector: 'app-soccer-player-list',
   styleUrl: './soccer-player-list.css',
   templateUrl: './soccer-player-list.html',
@@ -32,6 +33,23 @@ export class SoccerPlayerListComponent {
         player.position === this.savedService.selectedPosition(),
     ),
   );
+  readonly pageIndex = signal(0);
+  readonly pageSize = signal(10);
+  readonly paginatedPlayers = computed(() => {
+    const start = this.pageIndex() * this.pageSize();
+    const end = start + this.pageSize();
+    return this.filteredPlayers().slice(start,end);
+  });
+
+onPositionChange(position: string): void {
+  this.savedService.setPosition(position);
+  this.pageIndex.set(0);
+}
+  onPage(event: PageEvent): void {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+
+  }
 
   onPlayerEvent(event: ContentEvent): void {
     this.playerService.removePlayer(event.id);

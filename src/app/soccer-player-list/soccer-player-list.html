@@ -14,7 +14,7 @@
 <label for="position">Filter by position:</label>
 <select id="position" #position
         [value]="savedService.selectedPosition()"
-        (change)="savedService.setPosition(position.value)">
+        (change)="onPositionChange(position.value)">
   <option value="All">All positions</option>
   <option value="Forward">Forward</option>
   <option value="Midfielder">Midfielder</option>
@@ -22,7 +22,7 @@
   <option value="Goalkeeper">Goalkeeper</option>
 </select>
 
-@for (player of filteredPlayers(); track player.id) {
+@for (player of paginatedPlayers(); track player.id) {
   <app-soccer-player-list-item
     highlightColor="var(--mat-sys-primary-container)"
     [player]="player"
@@ -31,6 +31,16 @@
 } @empty {
   <p>No soccer players found.</p>
 }
+<mat-paginator
+  [length]="filteredPlayers().length"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[5, 10, 20]"
+  [showFirstLastButtons]="true"
+  (page)="onPage($event)"
+  aria-label="Select page of soccer players">
+</mat-paginator>
+
 
 <h3>Barcelona Players</h3>
 

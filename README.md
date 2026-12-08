@@ -149,3 +149,12 @@ These colors represent FC Barcelona and match the soccer theme of the applicatio
 | Button | Soccer Player Form and List Item |
 | Icon | Soccer Player List Item |
 | Progress Bar | Soccer Player List |
+| Paginator | Soccer Player List |
+
+### Pagination
+
+Client-side pagination is used because the TheSportsDB
+lookup_all_players.php endpoint does not support pagination
+parameters. Players are loaded from the API and displayed
+using a computed signal that slices the filtered list.
+The page index resets when the position filter changes.
