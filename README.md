@@ -152,6 +152,9 @@ These colors represent FC Barcelona and match the soccer theme of the applicatio
 | Paginator | Soccer Player List |
 | Dialog | Soccer Player List (Confirm Directive) |
 | Snack Bar | Soccer Player List, Form and Detail |
+| Toolbar | App |
+| Sidenav | App |
+| List | App Navigation |
 
 ### Pagination
 
@@ -160,3 +163,17 @@ lookup_all_players.php endpoint does not support pagination
 parameters. Players are loaded from the API and displayed
 using a computed signal that slices the filtered list.
 The page index resets when the position filter changes.
+
+### Responsive Navigation
+
+The application uses Angular Material Toolbar, Sidenav,
+and BreakpointObserver to provide responsive navigation
+for desktop and mobile devices.
+
+#### Desktop
+
+![Desktop Navigation](screenshots/desktop.png)
+
+#### Mobile
+
+![Mobile Navigation](screenshots/mobile.png)

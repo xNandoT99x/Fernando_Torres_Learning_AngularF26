@@ -1,15 +1,45 @@
-@if (errorService.errorMessage()) {
-  <div>
-    <p>{{ errorService.errorMessage() }}</p>
-    <button (click)="errorService.clearError()">Dismiss</button>
-  </div>
-}
-<button (click)="editGuard.toggleGuard()">
-  Edit Guard: {{ editGuard.guardEnabled() ? 'ON' : 'OFF' }}
-</button>
-@if (loadingService.isLoading()) {
-  <span>Loading...</span>
-}
-<router-outlet/>
+<mat-sidenav-container>
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list (click)="drawer.close()">
+      <a mat-list-item routerLink="/soccer-players">Players</a>
+      <a mat-list-item routerLink="/soccer-players/add">Add Player</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset()) {
+        <button matIconButton aria-label="Open menu" (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+
+      <span>Soccer Players</span>
+      <span class="spacer"></span>
+
+      @if (!isHandset()) {
+        <a matButton routerLink="/soccer-players" routerLinkActive="active">Players</a>
+        <a matButton routerLink="/soccer-players/add" routerLinkActive="active">Add Player</a>
+      }
+    </mat-toolbar>
+
+    @if (errorService.errorMessage()) {
+      <div>
+        <p>{{ errorService.errorMessage() }}</p>
+        <button (click)="errorService.clearError()">Dismiss</button>
+      </div>
+    }
+
+    <button (click)="editGuard.toggleGuard()">
+      Edit Guard: {{ editGuard.guardEnabled() ? 'ON' : 'OFF' }}
+    </button>
+
+    @if (loadingService.isLoading()) {
+      <span>Loading...</span>
+    }
+
+    <router-outlet/>
+  </mat-sidenav-content>
+</mat-sidenav-container>
 
 
