@@ -9,8 +9,7 @@ import { Saved } from '../services/saved';
 import { RouterLink } from '@angular/router';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-
-
+import { MatSnackBar } from '@angular/material/snack-bar';
 @Component({
   imports: [SoccerPlayerListItem, SlicePipe, Highlight, RouterLink, MatProgressBarModule, MatPaginatorModule],
   selector: 'app-soccer-player-list',
@@ -23,6 +22,7 @@ export class SoccerPlayerListComponent {
   readonly barcelonaForwards = inject(SoccerPlayer).barcelonaForwards;
   readonly playerService = inject(SoccerPlayer);
   readonly savedService = inject(Saved);
+  private snackBar = inject(MatSnackBar);
   readonly savedPlayers = computed(() =>
     this.players().filter((player) => this.savedService.savedIds().includes(player.id)),
   );
@@ -53,5 +53,8 @@ onPositionChange(position: string): void {
 
   onPlayerEvent(event: ContentEvent): void {
     this.playerService.removePlayer(event.id);
+    this.snackBar.open('Player deleted succesfully.', 'OK', {
+      duration:3000
+    });
   }
 }

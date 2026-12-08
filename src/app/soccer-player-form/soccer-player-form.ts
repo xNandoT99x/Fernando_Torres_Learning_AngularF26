@@ -1,7 +1,7 @@
-import { Component,inject,input, effect, afterNextRender, ElementRef, viewChild  } from '@angular/core';
+import { Component, inject, input, effect, afterNextRender, ElementRef, viewChild} from '@angular/core';
 import { FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SoccerPlayer } from '../services/soccer-player';
-import { SoccerPlayer as Player } from  '../../shared/models/soccer-player'
+import { SoccerPlayer as Player } from '../../shared/models/soccer-player';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { noWhitespaceValidator } from '../validators/no-whitespace.validator';
@@ -9,11 +9,18 @@ import { goalkeeperAgeValidator } from '../validators/goalkeeper-age.validator';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import {MatButtonModule} from '@angular/material/button';
-
+import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+  ],
   selector: 'app-soccer-player-form',
   styleUrl: './soccer-player-form.css',
   templateUrl: './soccer-player-form.html',
@@ -23,6 +30,8 @@ export class SoccerPlayerForm {
   private fb = inject(FormBuilder);
   private playerService = inject(SoccerPlayer);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
+
   nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
 
   playerForm = this.fb.group(
@@ -84,10 +93,18 @@ export class SoccerPlayerForm {
     };
     if (id) {
       this.playerService.updatePlayer(player);
+      this.snackBar.open('Player updated successfully.', 'OK', {
+        duration: 3000,
+      });
+
       this.router.navigate(['/soccer-players', id]);
     } else {
       this.playerService.addPlayer(player);
+      this.snackBar.open('Player added successfully. ', 'OK', {
+        duration: 3000,
+      });
     }
+
     this.playerForm.reset({
       name: '',
       age: 18,

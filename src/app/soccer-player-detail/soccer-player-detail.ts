@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, OnInit, OnDestroy } from '@angular/core';
 import { SoccerPlayer } from '../services/soccer-player';
 import { Saved } from '../services/saved';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -13,11 +14,25 @@ export class SoccerPlayerDetail implements OnInit, OnDestroy {
   id = input.required<string>();
   private playerService = inject(SoccerPlayer);
   readonly savedService = inject(Saved);
+  private snackBar = inject(MatSnackBar);
   private openedAt = 0;
   private playerName = '';
   player = computed(() =>
     this.playerService.playersList().find((player) => player.id === Number(this.id())),
   );
+  toggleSaved(id: number): void {
+    this.savedService.toggle(id);
+
+    if (this.savedService.isSaved(id)) {
+      this.snackBar.open('Player saved successfully.', 'OK', {
+        duration: 3000,
+      });
+    } else {
+      this.snackBar.open('Player removed from saved players.', 'OK', {
+        duration: 3000,
+      });
+    }
+  }
 
   ngOnInit(): void {
     const id = this.id();

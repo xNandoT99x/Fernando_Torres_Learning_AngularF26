@@ -150,6 +150,8 @@ These colors represent FC Barcelona and match the soccer theme of the applicatio
 | Icon | Soccer Player List Item |
 | Progress Bar | Soccer Player List |
 | Paginator | Soccer Player List |
+| Dialog | Soccer Player List (Confirm Directive) |
+| Snack Bar | Soccer Player List, Form and Detail |
 
 ### Pagination
 

@@ -6,7 +6,7 @@
   <p>Club: {{ selectedPlayer.club }}</p>
   <p>Position: {{ selectedPlayer.position }}</p>
   <p>Preferred Foot: {{ selectedPlayer.preferredFoot ? 'Yes' : 'No' }}</p>
-  <button type="button" (click)="savedService.toggle(selectedPlayer.id)">
+  <button type="button" (click)="toggleSaved(selectedPlayer.id)">
     {{ savedService.isSaved(selectedPlayer.id) ? 'Unsave' : 'Save' }}
   </button>
 
